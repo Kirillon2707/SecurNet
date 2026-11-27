@@ -69,3 +69,42 @@ public class FirewallRule
     public string Action { get; set; } = "DENY";
     public bool Enabled { get; set; } = true;
 }
+
+/// <summary>
+/// Запись журнала аудита действий операторов и системных событий (введено в v1.1.0).
+/// </summary>
+public class AuditLogEntry
+{
+    public string Id { get; set; } = string.Empty;
+    public DateTime TimestampUtc { get; set; } = DateTime.UtcNow;
+    public string Actor { get; set; } = "system";
+    public string Action { get; set; } = string.Empty;
+    public string TargetId { get; set; } = string.Empty;
+    public string Details { get; set; } = string.Empty;
+    public bool Success { get; set; } = true;
+}
+
+/// <summary>
+/// Резервная копия состояния ИС SecurNet с контрольной суммой SHA-256 (введено в v1.1.0).
+/// </summary>
+public class BackupSnapshot
+{
+    public string Id { get; set; } = string.Empty;
+    public DateTime CreatedAtUtc { get; set; } = DateTime.UtcNow;
+    public string CreatedBy { get; set; } = "SOC Operator";
+    public string PayloadJson { get; set; } = string.Empty;
+    public string Sha256Checksum { get; set; } = string.Empty;
+    public int IncidentsCount { get; set; }
+    public int RulesCount { get; set; }
+    public bool IntegrityVerified { get; set; }
+}
+
+/// <summary>
+/// Снимок состояния хранилища для сериализации в резервную копию.
+/// </summary>
+public class SystemStateSnapshot
+{
+    public List<NetworkNode> Nodes { get; set; } = new();
+    public List<SecurityIncident> Incidents { get; set; } = new();
+    public List<FirewallRule> Rules { get; set; } = new();
+}
