@@ -1,0 +1,24 @@
+# Build results
+bin/
+obj/
+out/
+publish/
+
+# User-specific files
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# VS Code / Visual Studio
+.vs/
+.vscode/
+
+# Logs and runtime data
+*.log
+backups/*.tmp
+data/runtime-*.json
+
+# OS files
+Thumbs.db
+.DS_Store
