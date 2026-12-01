@@ -22,3 +22,7 @@ data/runtime-*.json
 # OS files
 Thumbs.db
 .DS_Store
+
+# Local reports
+*.docx
+*.pdf

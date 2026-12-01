@@ -20,9 +20,8 @@ SecurNet/
 ├── src/
 │   ├── SecurNet.Core/      # Модели, валидатор, бизнес-логика мониторинга и бэкапов
 │   └── SecurNet.Web/       # ASP.NET Core 7.0 Minimal API + SOC-дашборд
-├── tests/
-│   └── SecurNet.Tests/     # Модульные тесты (xUnit)
-└── docs/                   # Документация сопровождения и скриншоты
+└── tests/
+    └── SecurNet.Tests/     # Модульные тесты (xUnit)
 ```
 
 Веб-интерфейс также публикуется в ветку `gh-pages` для работы через GitHub Pages.
