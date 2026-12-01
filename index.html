@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SecurNet v1.1 — Инновационная система кибербезопасности</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">SN</div>
+      <div>
+        <h1>SecurNet SOC</h1>
+        <p>Инновационная система кибербезопасности • <span id="sysVersion">v1.1.0</span></p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button id="btnExportCsv" class="btn btn-secondary">Экспорт CSV</button>
+      <button id="btnCreateBackup" class="btn btn-emerald">Создать резервную копию</button>
+      <div class="status-pill">Мониторинг и аудит: Активны</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="cards" id="kpiCards">
+      <div class="card"><span>Узлов под защитой</span><strong id="kpiNodes">0</strong></div>
+      <div class="card"><span>Активные инциденты</span><strong id="kpiOpen">0</strong></div>
+      <div class="card danger"><span>Критические угрозы</span><strong id="kpiCritical">0</strong></div>
+      <div class="card"><span>Средний индекс риска</span><strong id="kpiRisk">0.0</strong></div>
+      <div class="card"><span>Записей аудита / Бэкапов</span><strong id="kpiAuditBackup">0 / 0</strong></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Журнал инцидентов информационной безопасности</h2>
+        <div class="toolbar">
+          <input id="filterSearch" type="text" placeholder="Поиск по IP, ID или названию..." />
+          <select id="filterSeverity">
+            <option value="">Все уровни</option>
+            <option value="4">Critical</option>
+            <option value="3">High</option>
+            <option value="2">Medium</option>
+            <option value="1">Low</option>
+          </select>
+          <select id="filterStatus">
+            <option value="">Все статусы</option>
+            <option value="1">Open</option>
+            <option value="2">Investigating</option>
+            <option value="3">Mitigated</option>
+            <option value="4">Closed</option>
+          </select>
+          <button id="btnNewIncident" class="btn">+ Зарегистрировать инцидент</button>
+        </div>
+      </div>
+      <div id="validationBanner" class="banner hidden"></div>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Инцидент</th>
+            <th>Категория</th>
+            <th>IP-источник</th>
+            <th>Узел</th>
+            <th>Уровень</th>
+            <th>Статус</th>
+            <th>Действие</th>
+          </tr>
+        </thead>
+        <tbody id="incidentsBody"></tbody>
+      </table>
+    </section>
+
+    <section class="grid-2">
+      <div class="panel">
+        <div class="panel-header"><h2>Контролируемые сетевые узлы</h2></div>
+        <table>
+          <thead>
+            <tr><th>ID</th><th>Имя хоста</th><th>IP-адрес</th><th>CPU</th><th>Риск</th><th>Статус</th></tr>
+          </thead>
+          <tbody id="nodesBody"></tbody>
+        </table>
+      </div>
+      <div class="panel">
+        <div class="panel-header"><h2>Политики межсетевого экрана</h2></div>
+        <table>
+          <thead>
+            <tr><th>ID</th><th>Правило</th><th>Подсеть</th><th>Порт</th><th>Действие</th></tr>
+          </thead>
+          <tbody id="rulesBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="grid-2">
+      <div class="panel">
+        <div class="panel-header"><h2>Журнал аудита действий операторов</h2></div>
+        <table>
+          <thead>
+            <tr><th>ID</th><th>Событие</th><th>Объект</th><th>Детали</th><th>Статус</th></tr>
+          </thead>
+          <tbody id="auditBody"></tbody>
+        </table>
+      </div>
+      <div class="panel">
+        <div class="panel-header"><h2>Резервное копирование и целостность (SHA-256)</h2></div>
+        <table>
+          <thead>
+            <tr><th>ID</th><th>Хеш SHA-256</th><th>Инциденты</th><th>Действия</th></tr>
+          </thead>
+          <tbody id="backupsBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
